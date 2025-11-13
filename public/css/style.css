@@ -1,0 +1,77 @@
+*{
+  margin: 0;
+  padding: 0;
+}
+.Header-1{
+  flex: 1;
+  width: 100%;
+  display: flex;
+  background-color: #f7f4ef56;
+}
+.Header-List{
+  width: 20%;
+  align-items: center;
+  
+}
+.Header-List img{
+   margin-top: 0.5rem;
+    margin-left: 3rem;
+    width: 3rem;
+    height: 3rem;
+}
+
+.seach{
+  width: 70%;
+  display: flex;
+  background-color: white;
+  border: 1px soild black;
+  border-radius: 20px;  
+  padding: 10px;
+}
+.seach img{
+  width: 2rem;
+  height: 2rem;
+  margin-top: 0.5rem;
+  
+}
+.seach input{
+  width: 100%;
+  border: 1px solid white;
+}
+.Header-Logo{
+  width: 20%;
+  text-align: center;
+}
+.Header-Logo h1{
+  margin-left: 5rem;
+  font-size: 50px;
+   font-family: 'Inspiration', cursive;
+}
+
+/*-----------------Hết header-----------------------*/
+
+.footer-1{
+  position: fixed;
+  width: 100%;
+  display: flex;
+  text-align: center;
+  background-color: #f7f4ef56;
+}
+.hotline{
+  width: 20%;
+ border-right: 1px solid black;
+}
+.gioithieu{
+  width: 60%;
+  border-right: 1px solid black;
+}
+.mangxahoi{
+  width: 20%;
+
+}
+
+.trangchu{
+  text-align: center;
+  font-size: 50px;
+  height: 10rem;
+}
