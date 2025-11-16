@@ -1,0 +1,1502 @@
+/* -------------------Giao diện trang chủ---------------------- */
+/* --- CÀI ĐẶT CHUNG --- */
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* Prevent accidental horizontal scroll from 100vw elements */
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  /* make container grow so footer can stick to bottom when page short */
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page root wrapper: ensure page fills viewport and container can push footer */
+.page-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --- HEADER & NAVBAR --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 3%;
+  /* Padding ngang */
+  border-bottom: 1px solid #f0f0f0;
+  /* position: fixed; */
+}
+
+/* --- NÚT MENU 3 GẠCH --- */
+.menu-button {
+  width: 28px;
+  height: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  flex-shrink: 0;
+  /* Không bị co lại */
+}
+
+.menu-button span {
+  width: 100%;
+  height: 3px;
+  background-color: #333;
+  /* Màu 3 gạch */
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Hiệu ứng nút X khi menu mở */
+.menu-button.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 6px);
+}
+
+.menu-button.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-button.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -6px);
+}
+
+/* --- SEARCH CONTAINER (Ở GIỮA) --- */
+.search-container {
+  flex-grow: 1;
+  /* Lấp đầy không gian */
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  padding: 8px 15px;
+  margin: 0 25px;
+  /* Khoảng cách với 2 bên */
+  max-width: 500px;
+  /* Giới hạn chiều rộng */
+}
+
+.search-container i {
+  color: #888;
+  margin-right: 8px;
+}
+
+.search-container input {
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background: transparent;
+  width: 100%;
+  /* Lấp đầy container */
+}
+
+/* --- LOGO --- */
+.logo-container {
+  flex-shrink: 0;
+}
+
+.logo-container a {
+  font-size: 50px;
+  font-family: 'Inspiration', cursive;
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  color: #888;
+}
+
+/* --- MENU TRƯỢT BÊN TRÁI --- */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  /* Chiều rộng menu */
+  height: 100%;
+  background-color: #f4f4f4;
+  /* Màu nền xám nhạt */
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 1001;
+
+  /* Ẩn menu ra ngoài màn hình */
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+
+  display: flex;
+  flex-direction: column;
+  /* Xếp link theo chiều dọc */
+}
+
+.side-menu-header {
+  padding: 25px 20px;
+  /* Khoảng đệm trên-dưới và trái-phải */
+  text-align: center;
+  /* Căn giữa logo */
+  /* Thêm đường kẻ dưới giống trong ảnh */
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.side-menu-header h4 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: #888;
+  font-family: 'Inspiration', cursive;
+}
+
+.side-menu.visible {
+  transform: translateX(0);
+  /* Hiện menu */
+}
+
+.side-menu a {
+  padding: 18px 25px;
+  text-decoration: none;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.side-menu a:hover {
+  background-color: #e9e9e9;
+}
+
+
+
+/* --- LỚP PHỦ --- */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  /* Dưới menu, trên nội dung */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* -------------------Giao diện banner slider---------------------- */
+.banner-slider {
+    position: relative;
+    width: 95%;
+    margin: 20px auto;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+.slider-item {
+    display: flex;
+    align-items: center;
+    background: #f9d9be;   /* màu cam nhạt */
+    border-radius: 10px;
+    padding: 20px;
+    opacity: 0;
+    transition: 0.5s;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.slider-item.active {
+    opacity: 1;
+}
+.slider-image  {
+    width: 60%;
+}
+.slider-image img {
+    width: 500px;
+    height: 210px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.slider-info {
+    margin-left: 30px;
+    width: 30%;
+}
+
+.slider-info h3 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.slider-info p {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.xem-ngay-btn {
+    background: linear-gradient(to bottom, #f6b15b, #d68a2a);
+    padding: 10px 25px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.xem-ngay-btn a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-prev, .btn-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #e0a46e;
+    border: none;
+    font-size: 26px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    color: white;
+}
+
+.btn-prev { left: -10px; }
+.btn-next { right: -10px; }
+
+.btn-prev:hover, .btn-next:hover {
+    background: #cc8d4d;
+}
+/* -------------------Kết thúc  Giao diện banner slider---------------------- */
+
+
+/* --- CÁC KHU VỰC (LOCATION SECTION) --- */
+.location-section {
+  margin-bottom: 30px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.section-header h2 {
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.see-more {
+  text-decoration: none;
+  color: #ff6f61;
+  font-weight: bold;
+}
+
+.section-description {
+  color: #666;
+  margin-top: 0;
+}
+
+/* --- LƯỚI DANH SÁCH (LISTING GRID) --- */
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1080px;
+}
+
+.listing-card {
+  max-width: 1080px;
+  width: 350px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eee;
+  transition: transform 0.2s;
+}
+
+.listing-card:hover {
+  transform: translateY(-5px);
+}
+
+.listing-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background-color: #f0f0f0;
+  /* Màu placeholder */
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.card-content h4 {
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+}
+
+.card-content .address {
+  font-size: 0.9rem;
+  color: #777;
+  margin: 0;
+}
+
+.card-content .discount {
+  color: red;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  display: inline-block;
+}
+
+.card-content .price {
+  float: right;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #333;
+  background-color: #f0f0f0;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 2px solid #f0f0f0;
+  margin-top: 5px;
+}
+
+/* --- FOOTER --- */
+.footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  background-color: #f9f9f9;
+  padding: 30px 5%;
+  border-top: 1px solid #eee;
+  /* push footer to bottom when container is flex column */
+  margin-top: auto;
+  box-sizing: border-box;
+  width: 100%;
+  z-index: 1000;
+   
+}
+
+/* Make footer full-bleed (span full viewport) even when inside centered container */
+.footer-bleed {
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  width: 100vw;
+  max-width: 100vw;
+  box-shadow: 0 -1px 8px rgba(0,0,0,0.04);
+  box-sizing: border-box;
+  /* Ensure the bleed doesn't create horizontal overflow on some browsers */
+  overflow-x: hidden;
+  background: #e6e5e5; /* match screenshot */
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 12px;
+}
+
+.footer-column h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.footer-column p,
+.footer-column a {
+  font-size: 0.95rem;
+  color: #555;
+  text-decoration: none;
+  line-height: 1.6;
+}
+
+ 
+
+/* --- CHAT WIDGET --- */
+.chat-icon {
+  position: fixed;
+  bottom: 120px; /* sit above footer */
+  right: 30px;
+  background-color: #ff6f61;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1100;
+  transform: none;
+  /* ensure it doesn't affect layout and stays above footer */
+  transition: bottom 220ms ease, transform 180ms ease;
+}
+
+.chat-icon .chat-text {
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-block;
+  text-align: center;
+}
+
+.chat-icon .chat-bubble {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 22px;
+  height: 18px;
+  background: #fff;
+  color: #333;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* If viewport height is small (mobile or small windows), bring chat icon down */
+@media (max-height: 700px) {
+  .chat-icon { bottom: 90px; }
+}
+
+@media (max-width: 480px) {
+  .chat-icon { right: 16px; bottom: 90px; width: 54px; height: 54px; }
+}
+
+/* When chat is open, move the floating icon below the chat box to avoid overlap */
+.chat-widget.open .chat-icon {
+  bottom: 12px; /* sit near page bottom so it doesn't cover chat-box */
+}
+
+@media (max-width: 700px) {
+  .chat-widget.open .chat-icon { bottom: 8px; }
+}
+
+.chat-box {
+  position: fixed;
+  bottom: 100px;
+  /* Trên icon chat */
+  right: 25px;
+  width: 320px;
+  height: 450px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  z-index: 1003;
+  /* Trên tất cả */
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Lớp 'hidden' để ẩn/hiện chat-box */
+.chat-box.hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  /* Không click được khi ẩn */
+}
+
+.chat-header {
+  background: #ff6f61;
+  color: white;
+  padding: 15px;
+  font-weight: bold;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-chat {
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.chat-body {
+  flex: 1;
+  /* Tự lấp đầy không gian */
+  padding: 15px;
+  overflow-y: auto;
+  /* Cuộn khi tin nhắn dài */
+  background-color: #f9f9f9;
+}
+
+.chat-footer {
+  display: flex;
+  border-top: 1px solid #eee;
+}
+
+.chat-footer input {
+  flex: 1;
+  border: none;
+  padding: 15px;
+  outline: none;
+}
+
+.chat-footer button {
+  border: none;
+  background: #ff6f61;
+  color: white;
+  padding: 0 20px;
+  cursor: pointer;
+}
+
+/* -------------------Giao diện trang chủ---------------------- */
+/* -------------------Giao diện Login---------------------- */
+
+/* Wrapper để căn giữa thẻ đăng nhập trên trang */
+.login-v2-wrapper {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  /* Căn giữa theo chiều dọc */
+  padding: 20px;
+ ;
+  /* Màu nền xám rất nhạt */
+}
+
+/* Thẻ đăng nhập chính */
+.login-v2-container {
+  border: 10px solid white;
+  width: 400px;
+  max-width: 100%;
+  padding: 40px;
+  background-color: #ffffff29;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  box-shadow: 0 6px 18px rgba(10,10,10,10.12);
+}
+
+/* Tiêu đề "Đăng nhập" */
+.login-v2-title {
+  text-align: center;
+  font-size: 2rem;
+  /* 32px */
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 30px 0;
+}
+
+/* Nhóm chứa icon và input */
+.login-v2-input-group {
+  position: relative;
+  /* Để đặt icon bên trong */
+  margin-bottom: 20px;
+}
+
+/* Icon bên trong ô input (trái) */
+.login-v2-input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+/* Ô input */
+.login-v2-input {
+  width: 100%;
+  padding: 12px 15px 12px 45px;
+  /* Padding trái 45px để chừa chỗ cho icon */
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  /* 16px */
+  background-color: #f9f9f9;
+  transition: border-color 0.3s, box-shadow 0.3s;
+
+  /* Cần có để padding không làm tăng width */
+  box-sizing: border-box;
+}
+
+.login-v2-input:focus {
+  outline: none;
+  border-color: #ff6f61;
+  /* Màu cam chủ đạo */
+  box-shadow: 0 0 5px rgba(255, 111, 97, 0.3);
+  background-color: #fff;
+}
+
+/* Icon hiện/ẩn mật khẩu (phải) */
+.login-v2-password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  cursor: pointer;
+}
+
+/* Hàng chứa các tùy chọn */
+.login-v2-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  font-size: 0.9rem;
+  /* 14px */
+}
+
+.login-v2-remember {
+  display: flex;
+  align-items: center;
+  color: #555;
+}
+
+.login-v2-remember input {
+  margin-right: 5px;
+}
+
+.login-v2-forgot {
+  color: #555;
+  text-decoration: none;
+}
+
+.login-v2-forgot:hover {
+  text-decoration: underline;
+}
+
+/* Nút Đăng Nhập */
+.login-v2-button {
+  width: 100%;
+  padding: 14px;
+  background-color: #ff6f61;
+  /* Màu cam chủ đạo */
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.login-v2-button:hover {
+  background-color: #e66357;
+  /* Màu cam đậm hơn */
+}
+
+/* Link chuyển sang trang Đăng Ký */
+.login-v2-switch {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.login-v2-switch a {
+  color: #ff6f61;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-v2-switch a:hover {
+  text-decoration: underline;
+}
+
+/* -------------------Giao diện Login---------------------- */
+/* -------------------Giao diện Đăng ký---------------------- */
+
+/* Wrapper để căn giữa thẻ đăng ký trên trang */
+.register-v2-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  /* Căn giữa theo chiều dọc */
+  padding: 20px;
+  /* Màu nền xám rất nhạt */
+}
+
+/* Thẻ đăng ký chính */
+.register-v2-container {
+  background-color: #ffffff31;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  box-shadow: 0 6px 18px rgba(10,10,10,10.12);
+  width: 400px;
+  max-width: 100%;
+  padding: 40px;
+}
+
+/* Tiêu đề "Tạo tài khoản" */
+.register-v2-title {
+  text-align: center;
+  font-size: 2rem;
+  /* 32px */
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 30px 0;
+}
+
+/* Nhóm chứa icon và input */
+.register-v2-input-group {
+  position: relative;
+  /* Để đặt icon bên trong */
+  margin-bottom: 20px;
+}
+
+/* Icon bên trong ô input (trái) */
+.register-v2-input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+/* Ô input */
+.register-v2-input {
+  width: 100%;
+  padding: 12px 15px 12px 45px;
+  /* Padding trái 45px để chừa chỗ cho icon */
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  /* 16px */
+  background-color: #f9f9f9;
+  transition: border-color 0.3s, box-shadow 0.3s;
+
+  /* Cần có để padding không làm tăng width */
+  box-sizing: border-box;
+}
+
+.register-v2-input:focus {
+  outline: none;
+  border-color: #ff6f61;
+  /* Màu cam chủ đạo */
+  box-shadow: 0 0 5px rgba(255, 111, 97, 0.3);
+  background-color: #fff;
+}
+
+/* Icon hiện/ẩn mật khẩu (phải) */
+.register-v2-password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  cursor: pointer;
+}
+
+/* Nút Đăng Ký */
+.register-v2-button {
+  width: 100%;
+  padding: 14px;
+  background-color: #ff6f61;
+  /* Màu cam chủ đạo */
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.register-v2-button:hover {
+  background-color: #e66357;
+  /* Màu cam đậm hơn */
+}
+
+/* Link chuyển sang trang Đăng Nhập */
+.register-v2-switch {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.register-v2-switch a {
+  color: #ff6f61;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.register-v2-switch a:hover {
+  text-decoration: underline;
+}
+
+/* -------------------Giao diện Đăng ký---------------------- */
+/* -------------------Giao diện Người dùng---------------------- */
+/* --- (MỚI) CSS CHO USER ACTIONS (NAVBAR PHẢI) --- */
+.user-actions {
+  position: relative;
+  /* Cần thiết cho bảng thông báo */
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  /* Khoảng cách giữa chuông và tên */
+  flex-shrink: 0;
+  /* Không bị co lại */
+}
+
+/* Style cho icon chuông */
+.action-icon {
+  font-size: 1.5rem;
+  /* Kích thước icon */
+  color: #555;
+  text-decoration: none;
+  position: relative;
+  /* Dùng để định vị chấm thông báo */
+}
+
+.action-icon:hover {
+  color: #000;
+}
+
+/* (Tùy chọn) Chấm đỏ thông báo */
+.notification-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  background-color: red;
+  border-radius: 50%;
+  border: 1px solid white;
+}
+
+/* --- TÊN --- */
+.user-profile-name {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.user-profile-name:hover {
+  color: #ff6f61;
+  /* Màu cam khi hover */
+}
+
+/* --- NÚT MŨI TÊN "->" --- */
+.user-profile-action {
+  text-decoration: none;
+  color: #333;
+  font-size: 1rem;
+  /* Kích thước icon */
+}
+
+.user-profile-action:hover {
+  color: #ff6f61;
+
+}
+
+/* --- BẢNG THÔNG BÁO --- */
+.notification-panel {
+  position: absolute;
+  top: 50px;
+  /* Vị trí dưới icon chuông */
+  right: 0;
+  width: 320px;
+  background-color: #fcfcfc;
+  /* Màu nền như trong ảnh */
+  border: 1px solid #eee;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  z-index: 1005;
+  /* Nằm trên mọi thứ */
+  padding: 15px;
+
+  /* Ẩn panel ban đầu */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  /* Hiệu ứng trượt xuống */
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+/* Lớp .visible để hiện panel (thêm bằng JS) */
+.notification-panel.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.notification-panel h3 {
+  font-size: 1.3rem;
+  margin: 0 0 15px 5px;
+  color: #555;
+  font-weight: 600;
+}
+
+.notification-panel h4 {
+
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #888;
+  margin: 15px 0 10px 5px;
+}
+
+.notification-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 5px;
+  text-decoration: none;
+  color: #333;
+  border-radius: 5px;
+}
+
+.notification-item:hover {
+  background-color: #f0f0f0;
+}
+
+.item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 15px;
+  flex-shrink: 0;
+
+  /* Dùng flex để căn giữa (nếu dùng <i>) */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  color: white;
+  overflow: hidden;
+  /* Đảm bảo ảnh tròn */
+}
+
+/* Style cho ảnh (nếu dùng <img>) */
+.item-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Đảm bảo ảnh vừa vặn */
+}
+
+/* (Tùy chọn) Màu nền cho icon (nếu dùng <i>) */
+.item-icon.icon-blue {
+  background-color: #3498db;
+}
+
+.item-icon.icon-green {
+  background-color: #2ecc71;
+}
+
+.item-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-content span {
+  font-size: 0.95rem;
+}
+
+.item-content small {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 3px;
+}
+
+
+ 
+
+/* -------------------Giao diện Người dùng---------------------- */
+/* -------------------Giao diện quản lý tài khoản người dùng---------------------- */
+/* Lớp phủ (nền mờ) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  /* Nền đen mờ 50% */
+  z-index: 1010;
+  /* Nằm trên mọi thứ trừ modal */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Cửa sổ Modal */
+.account-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Căn giữa màn hình */
+  width: 450px;
+  max-width: 90%;
+  background: #ffffff;
+  border-radius: 16px;
+  /* Bo tròn góc như ảnh */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  z-index: 1011;
+  /* Nằm trên lớp phủ */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -45%);
+  /* Hiệu ứng trượt từ trên xuống */
+  transition: all 0.3s ease;
+}
+
+.account-modal.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%);
+}
+
+/* Header của Modal */
+.account-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  border-bottom: 1px solid #eee;
+}
+
+.account-modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  /* 20px */
+}
+
+/* Nút X màu đỏ */
+.account-modal-close {
+  background: #ff5f57;
+  /* Màu đỏ */
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  line-height: 28px;
+  text-align: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Thân của Modal */
+.account-modal-body {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  /* Khoảng cách giữa 2 trường */
+}
+
+/* Style cho 1 trường (field) */
+.account-modal-field {
+  display: flex;
+  align-items: center;
+  background: #f4f4f4;
+  /* Nền xám nhạt */
+  border-radius: 25px;
+  /* Bo tròn pill */
+  padding: 10px 20px;
+}
+
+.account-modal-field label {
+  color: #888;
+  margin-right: 10px;
+  white-space: nowrap;
+  /* Không xuống dòng */
+}
+
+/* Giá trị "Quốc Thanh" */
+.account-modal-value {
+  font-weight: 600;
+  color: #333;
+}
+
+/* (THAY THẾ BẰNG KHỐI NÀY) */
+
+/* 1. Style CHUNG cho cả hai loại input */
+.account-modal-field input[type="password"],
+.account-modal-field input[type="text"] {
+  flex-grow: 1;
+  /* Tự lấp đầy */
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Icon con mắt */
+.account-modal-eye {
+  color: #888;
+  cursor: pointer;
+}
+
+/* Chân của Modal */
+.account-modal-footer {
+  padding: 0 25px 25px 25px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Nút "Lưu" */
+.account-modal-save {
+  background: #e0e0e0;
+  color: #555;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.account-modal-save:hover {
+  background: #ccc;
+}
+
+/* -------------------Giao diện quản lý tài khoản người dùng---------------------- */
+/* -------------------Giao diện đánh giá---------------------- */
+/* Bố cục 2 cột */
+.detail-page-container {
+  display: grid;
+  /* Chia 2 cột: 
+      - Cột trái (minmax): Tối thiểu 0, tối đa 2fr (linh hoạt)
+      - Cột phải (minmax): Tối thiểu 320px, tối đa 1fr
+    */
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  gap: 30px;
+  margin-top: 30px;
+  /* Khoảng cách với navbar */
+}
+
+/* --- CỘT TRÁI --- */
+.detail-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  /* Khoảng cách giữa các section */
+}
+
+/* Thư viện ảnh */
+.image-gallery {
+  width: 100%;
+}
+
+.image-gallery .main-image {
+  width: 100%;
+  height: 450px;
+  /* Chiều cao cố định cho ảnh */
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: #f0f0f0;
+  /* Màu nền chờ */
+}
+
+.image-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.image-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ccc;
+  cursor: pointer;
+}
+
+.image-dots .dot.active {
+  background-color: #ff6f61;
+  /* Màu cam chủ đạo */
+}
+
+/* Section chung */
+.detail-section {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.detail-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 15px 0;
+}
+
+.detail-section p {
+  line-height: 1.6;
+  color: #555;
+}
+
+.info-block {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+.info-block p {
+  margin: 5px 0;
+}
+
+/* --- Form Đánh giá --- */
+.review-form {
+  display: flex;
+  gap: 15px;
+}
+
+.user-avatar-small {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-input-area {
+  flex: 1;
+  position: relative;
+  /* Cho icon ảnh */
+}
+
+.review-input-area textarea {
+  width: 100%;
+  min-height: 80px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 40px 10px 15px;
+  /* Chừa chỗ cho icon */
+  font-size: 1rem;
+  font-family: Arial, sans-serif;
+  resize: vertical;
+  box-sizing: border-box;
+  /* Quan trọng */
+}
+
+.image-upload-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  color: #888;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.review-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Nút phụ (Hủy) */
+.btn-secondary {
+  background-color: #e0e0e0;
+  color: #333;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Nút chính (Gửi) */
+.btn-primary {
+  background-color: #ff6f61;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* List Đánh giá */
+.review-list {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.review-item {
+  display: flex;
+  gap: 15px;
+}
+
+.review-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.review-author {
+  font-weight: 700;
+  color: #000;
+}
+
+.review-date {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 2px 0 5px 0;
+}
+
+.review-text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+
+/* --- CỘT PHẢI (SIDEBAR) --- */
+.detail-sidebar {
+  position: sticky;
+  /* Sidebar dính lại khi cuộn */
+  top: 100px;
+  /* 80px navbar + 20px khoảng cách */
+  align-self: flex-start;
+  /* Quan trọng cho sticky */
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Box Đặt chỗ */
+.booking-box {
+  background-color: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+}
+
+.booking-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.restaurant-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.booking-header h3 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.booking-box p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #555;
+  margin: 15px 0;
+}
+
+.btn-book-now {
+  width: 100%;
+  background-color: #ff6f61;
+  color: white;
+  border: none;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Box Giờ mở cửa */
+.hours-box {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.hours-box h4 {
+  margin: 0 0 15px 0;
+  font-size: 1.1rem;
+}
+
+.hours-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.hours-box li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  color: #555;
+}
+
+.hours-box li span:first-child {
+  font-weight: 600;
+}
+
+/* Link Tạo đánh giá */
+.create-review-link {
+  text-align: right;
+  font-size: 0.9rem;
+  color: #ff6f61;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* -------------------Giao diện đánh giá---------------------- */
+
